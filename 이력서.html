@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이력서</title>
+    <link rel="stylesheet" href="css/rest.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Fira Code', monospace;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* 전체 레이아웃 */
+        .container {
+            margin: 0 auto;
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            gap: 30px;
+        }
+
+        /* 좌측 사이드바 */
+        .sidebar {
+            max-width: 230px;
+            width: 20%;
+            background-color: #252526;
+            padding: 25px;
+            border-radius: 5px;
+        }
+
+        .folder-name {
+            display: block;
+            font-weight: bold;
+            color: #c586c0;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .folder-contents {
+            display: block;
+            padding-left: 25px;
+        }
+
+        .file {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            white-space: nowrap;
+            /* 목차 줄바꿈 방지 */
+        }
+
+        .file a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .file-icon {
+            color: #ce9178;
+            margin-right: 6px;
+            font-size: 1.2rem;
+        }
+
+        .file-icon .gap {
+            display: inline-block;
+            width: 4px;
+        }
+
+        /* 우측 본문 */
+        .content {
+            width: 75%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* 섹션 1: 자기소개 */
+        .profile-section {
+            width: 100%;
+            background-color: #2a2d2e;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .profile-intro {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 5px;
+            object-fit: cover;
+            border: 2px solid #569cd6;
+            flex-shrink: 0;
+        }
+
+        .profile-text {
+            max-width: 100%;
+            font-size: 1.1rem;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* 기본정보 + 업무스킬 flex */
+        .info-skill {
+            width: 100%;
+            display: flex;
+            gap: 30px;
+        }
+
+        .section {
+            background-color: #1e1e1e;
+            padding: 0 20px;
+            border-radius: 5px;
+            flex: 1;
+            box-sizing: border-box;
+        }
+
+        .tag_small {
+            color: #569cd6;
+            font-size: 1rem;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .tag {
+            color: #569cd6;
+            font-size: 1.3rem;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .attr {
+            color: #eeeeee;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+            display: block;
+            padding-left: 40px;
+        }
+
+        .value {
+            color: #ce9178;
+            padding-left: 80px;
+            font-size: 1.2rem;
+            display: block;
+        }
+
+        .value>a {
+            color: #9cdcf9;
+            font-size: 1.2rem;
+        }
+
+        .value>a:hover {
+            color: #6d92a4;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .other {
+            color: #ce9178;
+            font-size: 1.2rem;
+        }
+
+        .print {
+            display: none;
+        }
+
+        .web {
+            display: block;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                background-color: inherit;
+            }
+
+            50% {
+                background-color: #569cd6;
+            }
+        }
+
+        .blink {
+            animation: blink 1s ease 0s 2;
+        }
+
+        @media print {
+
+            /* 기존 코드 유지 */
+            body {
+                transform: scale(0.95);
+                transform-origin: center;
+                width: 210mm;
+                height: 290mm;
+                padding: 0;
+                background-color: #1e1e1e;
+                color: #d4d4d4;
+            }
+
+            .keep-all,
+            .section,
+            .section * {
+                word-break: keep-all !important;
+                /* 단어 뚝 끊김 방지 */
+                overflow-wrap: normal !important;
+                /* 임의 줄바꿈 금지 */
+            }
+
+            .print {
+                display: block;
+            }
+
+            .web {
+                display: none;
+            }
+
+            .container {
+                display: flex;
+                max-width: 100%;
+                width: 100%;
+                gap: 10px;
+                /* 사이드바와 본문 최소 간격 */
+            }
+
+            .sidebar {
+                width: 180px;
+                /* 사이드바 폭 */
+                height: 120%;
+                padding: 15px;
+            }
+
+            .sidebar .file {
+                font-size: 1rem;
+            }
+            .folder-contents {
+                padding-left: 15px;
+            }
+
+            .content {
+                width: calc(100% - 180px);
+                gap: 5px;
+                /* 섹션 간격 */
+            }
+
+
+            .info-skill {
+                width: 100%;
+                gap: 5px;
+                /* 최소 간격 */
+            }
+
+            .profile-section {
+                width: 95%;
+            }
+
+            .profile-intro {
+                gap: 15px;
+                /* 프로필 사진과 텍스트 간격 */
+            }
+
+            .profile-pic {
+                width: 160px;
+                height: 160px;
+            }
+
+            .profile-text {
+                font-size: 0.95rem;
+                /* 자기소개 폰트 축소 */
+                line-height: 1.2;
+            }
+
+            .section {
+                width: 100%;
+                margin: 15px 0 0;
+                padding: 0;
+            }
+
+            #basic-info,
+            #skills,
+            #projects {
+                padding-left: 15px;
+            }
+
+            .attr {
+                font-size: 1rem;
+                padding-left: 20px;
+                margin: 0.1rem 0;
+            }
+
+            .value {
+                font-size: 1.1rem;
+                padding-left: 40px;
+            }
+
+            .other {
+                font-size: 1.1rem;
+            }
+
+            .tag {
+                font-size: 1.1rem;
+            }
+            .tag_small {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- 좌측 사이드바 -->
+        <div class="sidebar">
+            <ul>
+                <li class="folder">
+                    <span class="folder-name">📁 이력서</span>
+                    <ul class="folder-contents">
+                        <li class="file"><a href="#profile" class="toc-link"><span class="file-icon">&lt;<span
+                                        class="gap"></span>&gt;</span>자기소개.html</a></li>
+                        <li class="file"><a href="#basic-info" class="toc-link"><span class="file-icon">&lt;<span
+                                        class="gap"></span>&gt;</span>기본정보.html</a></li>
+                        <li class="file"><a href="#skills" class="toc-link"><span class="file-icon">&lt;<span
+                                        class="gap"></span>&gt;</span>업무스킬.html</a></li>
+                        <li class="file"><a href="#projects" class="toc-link"><span class="file-icon">&lt;<span
+                                        class="gap"></span>&gt;</span>프로젝트.html</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 우측 본문 -->
+        <div class="content">
+
+            <!-- 자기소개 -->
+            <div class="profile-section" id="profile">
+                <div class="profile-intro">
+                    <img src="img/hi.jpg" alt="프로필사진" class="profile-pic">
+                    <div class="profile-text">
+                        <div class="tag_small">&lt;자기소개&gt;</div>
+                        안녕하세요.
+                        저는 숲을 보는 시각으로 무엇을 만들든 전체 구조와 사용자 경험을 먼저 설계하는 것부터 시작합니다.
+                        코딩을 공부하며 HTML 같은 기본 작업조차 단순 구현보다 구조를 잡고 설계하는 과정에서 흥미를 느꼈습니다.
+                        앞으로도 저는 위와 같은 사고방식을 가지고 일을 해나가는 사람이 되고 싶습니다.
+                        <div class="tag_small">&lt;/자기소개&gt;</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 기본정보 + 업무스킬 -->
+            <div class="info-skill">
+                <!-- 기본정보 -->
+                <div class="section" id="basic-info">
+                    <div class="tag">&lt;기본정보&gt;</div>
+                    <div class="attr">&lt;이름&gt; <span class="other">조문경</span> &lt;/이름&gt;</div>
+                    <div class="web">
+                        <div class="attr">&lt;생년월일&gt; <span class="other">2001.04.13</span> &lt;/생년월일&gt;</div>
+                    </div>
+                    <div class="print">
+                        <div class="attr">&lt;생년월일&gt;</div>
+                        <div class="value">2001.04.13</div>
+                        <div class="attr">&lt;/생년월일&gt;</div>
+                    </div>
+                    <div class="web">
+                        <div class="attr">&lt;전화번호&gt; <span class="other">010-8771-5852</span> &lt;/전화번호&gt;</div>
+                    </div>
+                    <div class="print">
+                        <div class="attr">&lt;전화번호&gt;</div>
+                        <div class="value">010-8771-5852</div>
+                        <div class="attr">&lt;/전화번호&gt;</div>
+                    </div>
+                    <div class="attr">&lt;이메일&gt;</div>
+                    <div class="value">sunmooooon1023@gmail.com</div>
+                    <div class="attr">&lt;/이메일&gt;</div>
+                    <div class="attr">&lt;주소&gt;</div>
+                    <div class="value">서울특별시 강서구 화곡동 <br>(2026년 1월초 경기도 고양시 일산동구 백석동으로 이사예정)</div>
+                    <div class="attr">&lt;/주소&gt;</div>
+                    <div class="tag">&lt;/기본정보&gt;</div>
+                </div>
+
+                <!-- 업무스킬 -->
+                <div class="section" id="skills">
+                    <div class="tag">&lt;업무스킬 및 경력&gt;</div>
+                    <div class="attr">&lt;웹기술&gt;</div>
+                    <div class="value">HTML, CSS, JavaScript,<br> Git + GitHube</div>
+                    <div class="attr">&lt;/웹기술&gt;</div>
+                    <div class="attr">&lt;디자인 및 영상편집&gt;</div>
+                    <div class="value">Figma, Premiere Pro,<br> Photoshop </div>
+                    <div class="attr">&lt;/디자인 및 영상편집&gt;</div>
+                    <div class="attr">&lt;수료&gt;</div>
+                    <div class="value">MBC 아카데미-생성형 AI를 활용한 웹퍼블리셔 과정 (6개월)</div>
+                    <div class="attr">&lt;/수료&gt;</div>
+                    <div class="tag">&lt;/업무스킬 및 경력&gt;</div>
+                </div>
+            </div>
+
+            <!-- 프로젝트 -->
+            <div class="section" id="projects">
+                <div class="tag">&lt;프로젝트&gt;</div>
+                <div class="attr">&lt;팀프로젝트&gt;</div>
+                <div class="value">OTT 웹사이트 (HTML/CSS/Vanilla JS, JSON 파일을 활용한 동적 렌더링) <br> <a
+                        href="https://sunmooooon1023-star.github.io/WZ/" target="_blank">&lt;a
+                        href="https://tinyurl.com/mr38hpv2"&gt;&lt;/a&gt;</a></div>
+                <div class="attr">&lt;/팀프로젝트&gt;</div>
+                <div class="attr">&lt;개인프로젝트&gt;</div>
+                <div class="value">이롬그룹 웹사이트 클론코딩 (HTML/CSS/제이쿼리 활용)<br><a
+                        href="https://sunmooooon1023-star.github.io/erom/" target="_blank"> &lt;a
+                        href="https://tinyurl.com/yzktcj9b"&gt;&lt;/a&gt; </a>
+                </div>
+                <div class="attr">&lt;/개인프로젝트&gt;</div>
+                <div class="attr">&lt;피그마프로토타입&gt;</div>
+                <div class="value">멜론 사이트 개선 프로토타입 제작<br>(사이트 불편점 분석 → 개선안 설계 → Figma로 UI/UX 프로토타입 제작)
+                    <br><a href="https://tinyurl.com/4ruxe3av" target="_blank"> &lt;a
+                        href="https://tinyurl.com/4ruxe3av"&gt;&lt;/a&gt; </a>
+                </div>
+                <div class="attr">&lt;/피그마프로토타입&gt;</div>
+                <div class="tag">&lt;/프로젝트&gt;</div>
+            </div>
+
+        </div>
+
+    </div>
+    <script>
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetEl = document.getElementById(targetId);
+
+                // 스크롤 이동
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // 기존 blink 제거
+                document.querySelectorAll('.blink').forEach(el => el.classList.remove('blink'));
+
+                // blink 클래스 추가
+                targetEl.classList.add('blink');
+
+                // 끝난 후 제거 (2초 뒤)
+                setTimeout(() => {
+                    targetEl.classList.remove('blink');
+                }, 2000);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
